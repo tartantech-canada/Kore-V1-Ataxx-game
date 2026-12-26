@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "Kore V1"
+rootProject.name = "Reversi and Ataxx"
 
 include(":app")

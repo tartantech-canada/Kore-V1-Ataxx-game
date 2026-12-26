@@ -1,5 +1,5 @@
 {
-  "name": "Kore V1",
+  "name": "Reversi and Ataxx",
   "description": "Glob Capture 3D tactical board game with 20 sector maps, Architect Editor, Arcade cycles, 8 logic levels, and Kore the Oracle commentary.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

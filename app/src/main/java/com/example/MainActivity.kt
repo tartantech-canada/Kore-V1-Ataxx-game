@@ -11,9 +11,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.game.GameScreen
@@ -44,6 +46,11 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun KoreV1App(viewModel: GameViewModel = viewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+
+    LaunchedEffect(Unit) {
+        viewModel.attachNeuralStorage(context.applicationContext.filesDir)
+    }
 
     BackHandler(enabled = state.screen != GameScreen.MENU) {
         viewModel.returnToMainframe()
@@ -59,22 +66,29 @@ fun KoreV1App(viewModel: GameViewModel = viewModel()) {
                 MenuOverlay(
                     state = state,
                     onSelectTab = viewModel::selectMenuTab,
+                    onSelectBoardTheme = viewModel::selectBoardTheme,
+                    onSelectPieceStyle = viewModel::selectPieceStyle,
+                    onSelectAiPersonality = viewModel::selectAiPersonality,
                     onSelectMapPack = viewModel::selectMapPack,
                     onSelectHeroColor = viewModel::selectHeroColor,
                     onSelectKoreColor = viewModel::selectKoreColor,
                     onSelectStartingTurn = viewModel::selectStartingTurn,
                     onToggleEditor = viewModel::toggleEditor,
-                    onToggleCustomBlock = viewModel::toggleCustomBlock,
+                    onCycleCustomCell = viewModel::cycleCustomCell,
                     onClearCustomBlocks = viewModel::clearCustomBlocks,
                     onRandomizeCustomBlocks = viewModel::randomizeCustomBlocks,
                     onSelectMap = viewModel::selectMap,
                     onSelectDifficulty = viewModel::selectDifficulty,
+                    onStartPuzzle = viewModel::startPuzzle,
                     onStartGame = viewModel::startGame,
                     onHostRoom = viewModel::hostOnlineRoom,
                     onJoinCodeChange = viewModel::updateJoinCode,
                     onJoinRoom = viewModel::joinOnlineRoom,
                     onCancelLobby = viewModel::cancelOnlineLobby,
-                    onRefreshLobby = viewModel::refreshOnlineLobby
+                    onRefreshLobby = viewModel::refreshOnlineLobby,
+                    onTrainNeuralSelfPlay = { viewModel.trainNeuralSelfPlay(20) },
+                    onTrainNeuralVsBots = { viewModel.trainNeuralVsBots(20) },
+                    onResetNeuralModel = viewModel::resetNeuralModel
                 )
             }
 
@@ -85,6 +99,8 @@ fun KoreV1App(viewModel: GameViewModel = viewModel()) {
                 )
                 GameHudOverlay(
                     state = state,
+                    onArmAbility = viewModel::toggleArmAbility,
+                    onRetryPuzzle = viewModel::retryPuzzle,
                     onLeaveOnline = viewModel::returnToMainframe
                 )
             }
@@ -97,13 +113,14 @@ fun KoreV1App(viewModel: GameViewModel = viewModel()) {
                 ResultsOverlay(
                     state = state,
                     onNextCycle = viewModel::nextCycle,
+                    onNextPuzzle = viewModel::nextPuzzle,
+                    onRetryPuzzle = viewModel::retryPuzzle,
                     onRematch = viewModel::requestOnlineRematch,
                     onMainframe = viewModel::returnToMainframe
                 )
             }
         }
 
-        // Kore the Oracle Commentary Terminal remains above gameplay and results
         if (state.screen != GameScreen.MENU) {
             KoreOracleTerminal(
                 visible = state.oracleVisible,

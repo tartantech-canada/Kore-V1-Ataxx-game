@@ -1,54 +1,88 @@
 <resources>
-    <string name="app_name">Kore V1</string>
-    <string name="title_kore">KORE V1</string>
-    <string name="subtitle_glob_capture">Glob Capture Board Game</string>
+    <string name="app_name">Reversi and Ataxx</string>
+    <string name="title_kore">REVERSI AND ATAXX</string>
+    <string name="subtitle_glob_capture">Tactical Grid Protocol</string>
 
     <string name="mode_classic">Classic</string>
+    <string name="mode_pass_play">P&amp;P</string>
+    <string name="mode_puzzle">Puzzle</string>
     <string name="mode_arcade">Arcade</string>
-    <string name="mode_protocol">Protocol</string>
+    <string name="mode_online">Online</string>
+    <string name="mode_protocol">Rules</string>
 
     <string name="protocol_heading">TRANSMISSION DATA:</string>
     <string name="protocol_clone_label">CLONE:</string>
-    <string name="protocol_clone_desc">Move to adjacent tile to duplicate.</string>
+    <string name="protocol_clone_desc">Move 1 tile to duplicate with a ripple.</string>
     <string name="protocol_jump_label">JUMP:</string>
-    <string name="protocol_jump_desc">Move 2 tiles away to leap (leaves old tile).</string>
+    <string name="protocol_jump_desc">Leap 2 tiles away (vacates origin).</string>
     <string name="protocol_convert_label">CONVERT:</string>
-    <string name="protocol_convert_desc">Landing next to enemies turns them to your color.</string>
+    <string name="protocol_convert_desc">Landing next to enemies flips them to you.</string>
+    <string name="protocol_hazard_label">HAZARD:</string>
+    <string name="protocol_hazard_desc">Landing triggers a cross blast clearing 4 orthogonal neighbors (friend or foe).</string>
+    <string name="protocol_pulse_label">PULSE:</string>
+    <string name="protocol_pulse_desc">1×/match ability: tap your piece to flip enemies in a 2-tile cross wave.</string>
+    <string name="protocol_shield_label">SHIELD:</string>
+    <string name="protocol_shield_desc">1×/match ability: protect one piece from being converted next hit.</string>
+    <string name="protocol_neural_label">NEURAL:</string>
+    <string name="protocol_neural_desc">On-device 108→64→32→1 deep RL bot that learns from humans, bots, and self-play.</string>
     <string name="protocol_goal_label">GOAL:</string>
-    <string name="protocol_goal_desc">Possess more nodes than KORE at final sequence.</string>
+    <string name="protocol_goal_desc">Control more nodes at the final sequence.</string>
     <string name="btn_acknowledge">Acknowledge</string>
 
-    <string name="label_hero_tint">Hero Tint</string>
-    <string name="label_kore_tint">Kore Tint</string>
+    <string name="label_visual_theme">Visual Theme</string>
+    <string name="label_piece_style">Piece Style</string>
+    <string name="label_ai_personality">AI Persona</string>
+    <string name="label_hero_tint">P1 Tint</string>
+    <string name="label_kore_tint">P2 Tint</string>
     <string name="label_first_move">First Move</string>
-    <string name="btn_hero">Hero</string>
-    <string name="btn_kore">Kore</string>
-    <string name="btn_architect_editor">Architect Editor</string>
+    <string name="btn_hero">P1</string>
+    <string name="btn_kore">P2</string>
+    <string name="btn_architect_editor">Architect</string>
     <string name="btn_clean">Clean</string>
     <string name="btn_noise">Noise</string>
-    <string name="label_sector_maps">Sector Maps</string>
-    <string name="label_logic_level">Logic Level</string>
+    <string name="editor_hint">Tap cell: Empty → Block → Hazard</string>
+    <string name="label_sector_maps">Unique Boards</string>
+    <string name="label_logic_level">Difficulty (1–8)</string>
     <string name="btn_initialize">INITIALIZE</string>
 
     <string name="result_success">SUCCESS</string>
     <string name="result_failure">FAILURE</string>
+    <string name="result_draw">STALEMATE</string>
+    <string name="result_p1_wins">P1 WINS</string>
+    <string name="result_p2_wins">P2 WINS</string>
     <string name="btn_next_cycle">Next Cycle</string>
+    <string name="btn_next_puzzle">Next Puzzle</string>
+    <string name="btn_retry_puzzle">Retry</string>
     <string name="btn_mainframe">Mainframe</string>
 
     <string name="oracle_prefix">✨ [KORE THE ORACLE]: </string>
     <string name="oracle_default">DREAMING OF YOUR FUTURE...</string>
 
+    <string name="ability_pulse">PULSE</string>
+    <string name="ability_shield">SHIELD</string>
+    <string name="ability_armed_hint">Tap one of your pieces</string>
+
+    <string name="puzzle_solved">SOLVED</string>
+    <string name="puzzle_moves_left">MOVES: %1$d</string>
+    <string name="othello_your_turn">YOUR TURN · 8×8</string>
+    <string name="othello_ai_turn">COMPUTER TURN</string>
+    <string name="pnp_p1_turn">P1 TURN</string>
+    <string name="pnp_p2_turn">P2 TURN</string>
+
     <string name="cd_color_swatch">Color swatch %1$s</string>
-    <string name="cd_map_preview">Sector map %1$s</string>
+    <string name="cd_map_preview">Board %1$s</string>
     <string name="cd_editor_cell">Board cell row %1$d column %2$d</string>
     <string name="cd_game_board">3D Glob Capture game board</string>
-    <string name="cd_hero_score">Hero score %1$d</string>
-    <string name="cd_kore_score">Kore score %1$d</string>
+    <string name="cd_hero_score">Player 1 score %1$d</string>
+    <string name="cd_kore_score">Player 2 score %1$d</string>
+    <string name="cd_copy_code">Copy room code</string>
+    <string name="cd_share_code">Share room code</string>
+    <string name="cd_refresh_lobby">Refresh open rooms</string>
 
-    <string name="mode_online">Online</string>
-    <string name="map_pack_all">All (39)</string>
-    <string name="map_pack_sector">Sector (20)</string>
-    <string name="map_pack_arcade">Ataxx 19</string>
+    <string name="map_pack_all">All</string>
+    <string name="map_pack_sector">Classic</string>
+    <string name="map_pack_arcade">Ataxx</string>
+    <string name="map_pack_special">Hazard</string>
 
     <string name="online_title">SERVERLESS RELAY</string>
     <string name="online_subtitle">Open MQTT v3.1.1 over WSS · Free Software · No Server Required</string>
@@ -71,10 +105,17 @@
     <string name="online_rematch">REMATCH</string>
     <string name="online_you_label">YOU</string>
     <string name="online_opp_label">OPP</string>
-    <string name="online_share_message">Play Kore V1 (Glob Capture) with me! Enter room code: %1$s</string>
+    <string name="online_share_message">Play Reversi and Ataxx with me! Enter room code: %1$s</string>
     <string name="online_code_copied">Room code copied</string>
-    <string name="cd_copy_code">Copy room code</string>
-    <string name="cd_share_code">Share room code</string>
-    <string name="cd_refresh_lobby">Refresh open rooms</string>
     <string name="online_uses_selected_board">Uses selected map &amp; Architect blocks</string>
+
+    <string name="neural_lab_title">NEURAL LAB · ON-DEVICE ML</string>
+    <string name="neural_stat_gen">GEN</string>
+    <string name="neural_stat_games">GAMES</string>
+    <string name="neural_stat_loss">LOSS</string>
+    <string name="neural_stat_winrate">WIN%</string>
+    <string name="neural_source_breakdown">Human: %1$d · Bots: %2$d · Self: %3$d · Replay: %4$d</string>
+    <string name="neural_btn_self_play">SELF-PLAY</string>
+    <string name="neural_btn_vs_bots">VS BOTS</string>
+    <string name="neural_btn_reset">RESET</string>
 </resources>
